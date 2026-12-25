@@ -1,6 +1,6 @@
 # Offline Shop Cashier — submission package
 
-Prepared 25 Dec 2026. Nothing here has been pushed, uploaded, or submitted yet.
+Prepared 25 Dec 2026. BUIDL text approved by Yan and public repo pushed 25 Dec 2026; video and DoraHacks submission still pending.
 Submissions open 11 Jan 2027 19:00 WIB; deadline 17 Jan 2027 23:00 WIB.
 
 ---
@@ -113,8 +113,8 @@ tetap. Jangan tampilkan tab lain, notifikasi, atau data pribadi.
 
 ## 3. Submission checklist
 
-- [ ] Yan approves the exact BUIDL text above
-- [ ] Public repo (GitHub/GitLab/Bitbucket) pushed on Yan's approval
+- [x] Yan approves the exact BUIDL text above (25 Dec 2026)
+- [x] Public repo pushed: https://github.com/naomi448/offline-shop-cashier (25 Dec 2026)
 - [ ] Demo video recorded (silent + English captions, ≤2 min), uploaded
 - [ ] BUIDL created on DoraHacks with repo + video + RESULTS.md linked
 - [ ] Submit after submissions open: 11 Jan 2027 19:00 WIB

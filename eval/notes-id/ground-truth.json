@@ -1,0 +1,150 @@
+{
+  "nota-01-rapi.png": {
+    "items": [
+      {
+        "name": "Indomie Soto",
+        "qty": 2,
+        "unit_price": 3500,
+        "subtotal": 7000
+      },
+      {
+        "name": "Indomie Goreng",
+        "qty": 1,
+        "unit_price": 4000,
+        "subtotal": 4000
+      },
+      {
+        "name": "Es Teh",
+        "qty": 2,
+        "unit_price": 5000,
+        "subtotal": 10000
+      },
+      {
+        "name": "Gorengan",
+        "qty": 3,
+        "unit_price": 1000,
+        "subtotal": 3000
+      }
+    ],
+    "total": 24000,
+    "cash": 50000,
+    "change": 26000,
+    "expected_status": "OK"
+  },
+  "nota-02-singkatan.png": {
+    "items": [
+      {
+        "name": "Es Teh",
+        "qty": 2,
+        "unit_price": 5000,
+        "subtotal": 10000
+      },
+      {
+        "name": "Nasi Ayam",
+        "qty": 1,
+        "unit_price": 12000,
+        "subtotal": 12000
+      },
+      {
+        "name": "Kopi Hitam",
+        "qty": 1,
+        "unit_price": 4000,
+        "subtotal": 4000
+      },
+      {
+        "name": "Gorengan",
+        "qty": 2,
+        "unit_price": 1000,
+        "subtotal": 2000
+      }
+    ],
+    "total": 28000,
+    "cash": 30000,
+    "change": 2000,
+    "expected_status": "OK"
+  },
+  "nota-03-miring.png": {
+    "items": [
+      {
+        "name": "Nasi Goreng",
+        "qty": 1,
+        "unit_price": 15000,
+        "subtotal": 15000
+      },
+      {
+        "name": "Ayam Geprek",
+        "qty": 1,
+        "unit_price": 13000,
+        "subtotal": 13000
+      },
+      {
+        "name": "Es Jeruk",
+        "qty": 2,
+        "unit_price": 6000,
+        "subtotal": 12000
+      },
+      {
+        "name": "Kerupuk",
+        "qty": 1,
+        "unit_price": 2000,
+        "subtotal": 2000
+      }
+    ],
+    "total": 42000,
+    "cash": null,
+    "change": null,
+    "expected_status": "OK"
+  },
+  "nota-04-total-salah.png": {
+    "items": [
+      {
+        "name": "Mie Ayam",
+        "qty": 2,
+        "unit_price": 10000,
+        "subtotal": 20000
+      },
+      {
+        "name": "Bakso",
+        "qty": 1,
+        "unit_price": 12000,
+        "subtotal": 12000
+      },
+      {
+        "name": "Es Teh",
+        "qty": 2,
+        "unit_price": 5000,
+        "subtotal": 10000
+      }
+    ],
+    "total": 32000,
+    "cash": null,
+    "change": null,
+    "expected_status": "REVIEW"
+  },
+  "nota-05-coretan.png": {
+    "items": [
+      {
+        "name": "Kopi Susu",
+        "qty": 2,
+        "unit_price": 6000,
+        "subtotal": 12000
+      },
+      {
+        "name": "Roti Bakar",
+        "qty": 1,
+        "unit_price": 8000,
+        "subtotal": 8000
+      },
+      {
+        "name": "Es Teh",
+        "qty": 1,
+        "unit_price": 5000,
+        "subtotal": 5000
+      }
+    ],
+    "total": 25000,
+    "cash": null,
+    "change": null,
+    "expected_status": "OK"
+  }
+}

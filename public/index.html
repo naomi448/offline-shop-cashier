@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Shop Cashier</title>
+<style>
+  :root{--bg:#f4f1ea;--card:#fffdf7;--ink:#23201a;--muted:#6f6a5e;--accent:#0e7a5f;--accent2:#f2b705;--bad:#b3261e;--line:#e3ddcf}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--ink);color:#fff}
+  header h1{font-size:24px;margin:0} header .sub{color:#cfc9ba;font-size:14px}
+  .badge-mode{margin-left:auto;background:var(--accent2);color:#23201a;font-weight:700;padding:6px 12px;border-radius:999px;font-size:13px}
+  main{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:16px 22px;max-width:1400px;margin:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{margin:0 0 12px;font-size:17px}
+  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .item{position:relative;border:1px solid var(--line);background:#fff;border-radius:12px;padding:18px 10px 12px;cursor:pointer;text-align:center;font-size:15px}
+  .item:hover{border-color:var(--accent)} .item .price{color:var(--accent);font-weight:700;margin-top:4px}
+  .mark{position:absolute;top:-9px;left:-9px;background:var(--bad);color:#fff;font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;box-shadow:0 1px 4px #0004}
+  .item.flash{outline:3px solid var(--accent2);background:#fff6d8}
+  table{width:100%;border-collapse:collapse;font-size:15px} td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+  td.r,th.r{text-align:right} .total{font-size:22px;font-weight:800}
+  button.act{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  select,input[type=file]{font-size:15px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  #noteImg{width:100%;border-radius:10px;border:1px solid var(--line);display:none}
+  .status{font-weight:800;padding:10px 12px;border-radius:10px;margin-top:12px;display:none}
+  .status.ok{display:block;background:#e2f4ec;color:var(--accent)}
+  .status.review{display:block;background:#fdecea;color:var(--bad)}
+  ul.reasons{margin:8px 0 0;padding-left:20px;font-weight:500}
+  #audit{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;max-height:260px;overflow:auto;background:#23201a;color:#e8e2d2;border-radius:10px;padding:12px}
+  .checks li.ok{color:var(--accent)} .checks li.bad{color:var(--bad)}
+  .hint{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Offline Shop Cashier</h1><div class="sub">VisionPsy2 reads the order note on-device, clicks this POS itself, and stops for a human when unsure.</div></div>
+  <div class="badge-mode" id="modeBadge">DEMO MODE available</div>
+</header>
+<main>
+  <section class="card">
+    <h2>Point of sale <span class="hint">(numbered Set-of-Marks badges)</span></h2>
+    <div class="menu" id="menu"></div>
+    <h2 style="margin-top:18px">Cart</h2>
+    <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
+    <tbody id="cartBody"><tr><td colspan="3" class="hint">Cart is empty</td></tr></tbody></table>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div>Total <span class="total" id="posTotal">$0.00</span></div>
+      <div>Cash <input id="cash" type="number" step="0.01" min="0" style="width:110px;padding:8px;border:1px solid var(--line);border-radius:8px">
+      Change <b id="change">$0.00</b></div>
+      <button class="act ghost" id="clearBtn">Clear</button>
+      <button class="act ghost" id="csvBtn">Export CSV</button>
+    </div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+  <section>
+    <div class="card">
+      <h2>Order note</h2>
+      <img id="noteImg" alt="Order note">
+      <div class="row">
+        <select id="demoSelect"></select>
+      </div>
+      <div class="row">
+        <button class="act" id="demoBtn">Run demo sample</button>
+        <span class="hint">Demo mode uses a preloaded sample extraction, no model needed.</span>
+      </div>
+      <div class="row">
+        <input type="file" id="fileInput" accept="image/*">
+      </div>
+      <div class="row">
+        <button class="act" id="modelBtn">Read note with VisionPsy2 (on-device)</button>
+      </div>
+      <div class="status" id="statusBox"></div>
+      <div class="row" id="overrideRow" style="display:none">
+        <button class="act" id="overrideBtn" style="background:var(--bad)">Human override: click anyway</button>
+      </div>
+      <div id="extractView"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Audit log</h2>
+      <div id="audit"></div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { CATALOG } from "/src/catalog.mjs";
+import { verifyTotals } from "/src/pipeline.mjs";
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + n.toFixed(2);
+const cart = new Map(); // badge -> qty
+const auditLines = [];
+let lastPipeline = null;
+
+function audit(msg) {
+  const line = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  auditLines.push(line);
+  $("audit").textContent = auditLines.join("\n");
+  $("audit").scrollTop = $("audit").scrollHeight;
+}
+function posTotal() {
+  let t = 0;
+  for (const [badge, qty] of cart) t += CATALOG.find(e => e.badge === badge).price * qty;
+  return Math.round(t * 100) / 100;
+}
+function renderCart() {
+  const body = $("cartBody");
+  if (cart.size === 0) body.innerHTML = '<tr><td colspan="3" class="hint">Cart is empty</td></tr>';
+  else body.innerHTML = [...cart.entries()].map(([badge, qty]) => {
+    const e = CATALOG.find(x => x.badge === badge);
+    return `<tr><td>${e.name}</td><td class="r">${qty}</td><td class="r">${money(e.price * qty)}</td></tr>`;
+  }).join("");
+  $("posTotal").textContent = money(posTotal());
+  const cash = parseFloat($("cash").value);
+  $("change").textContent = Number.isFinite(cash) ? money(Math.max(0, cash - posTotal())) : "$0.00";
+}
+function clickBadge(badge, source) {
+  cart.set(badge, (cart.get(badge) || 0) + 1);
+  const el = document.querySelector(`[data-badge="${badge}"]`);
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 450);
+  renderCart();
+  audit(`${source} clicked badge ${badge} (${CATALOG.find(e => e.badge === badge).name})`);
+}
+for (const e of CATALOG) {
+  const b = document.createElement("button");
+  b.className = "item"; b.dataset.badge = e.badge;
+  b.innerHTML = `<span class="mark">${e.badge}</span>${e.name}<div class="price">${money(e.price)}</div>`;
+  b.onclick = () => clickBadge(e.badge, "human");
+  $("menu").appendChild(b);
+}
+$("clearBtn").onclick = () => { cart.clear(); renderCart(); $("checks").innerHTML = ""; audit("cart cleared"); };
+$("cash").oninput = renderCart;
+$("csvBtn").onclick = () => {
+  const rows = [["item", "qty", "unit_price_usd", "amount_usd"]];
+  for (const [badge, qty] of cart) {
+    const e = CATALOG.find(x => x.badge === badge);
+    rows.push([e.name, qty, e.price.toFixed(2), (e.price * qty).toFixed(2)]);
+  }
+  rows.push(["TOTAL", "", "", posTotal().toFixed(2)]);
+  const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "offline-shop-cashier-sale.csv"; a.click();
+  audit("CSV exported");
+};
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+async function executePlan(pipeline) {
+  cart.clear(); renderCart();
+  audit(`click plan: badges [${pipeline.plan.clicks.join(", ")}]`);
+  for (const badge of pipeline.plan.clicks) { clickBadge(badge, "agent"); await sleep(550); }
+  const v = verifyTotals({ pipeline, posTotal: posTotal() });
+  $("checks").innerHTML = v.checks.map(c =>
+    `<li class="${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✗"} ${c.label}</li>`).join("");
+  audit(`verification: ${v.ok ? "all checks passed" : "CHECK FAILED"} (POS total ${money(posTotal())})`);
+  if (pipeline.data?.cash != null && pipeline.data.currency === "USD") {
+    $("cash").value = pipeline.data.cash; renderCart();
+  }
+}
+function showResult(result) {
+  lastPipeline = result.pipeline;
+  const p = result.pipeline;
+  $("modeBadge").textContent = result.mode === "demo" ? "DEMO MODE (sample extraction)" : "MODEL MODE (VisionPsy2 on-device)";
+  for (const n of p.notes) audit("normalization: " + n);
+  $("extractView").innerHTML = "<h3>Extracted items</h3><table>" +
+    p.data.items.map(it => `<tr><td>${it.name}</td><td class="r">x${it.qty}</td><td class="r">${it.unit_price}</td><td class="r">${it.subtotal}</td></tr>`).join("") +
+    `</table><p>Note total: <b>${p.data.total}</b> (${p.data.currency})</p>`;
+  const box = $("statusBox");
+  if (p.status === "OK") {
+    box.className = "status ok";
+    box.textContent = "Validator OK — agent is clicking the POS.";
+    $("overrideRow").style.display = "none";
+    audit("validator OK, executing click plan");
+    executePlan(p);
+  } else {
+    box.className = "status review";
+    box.innerHTML = "REVIEW — stopped for a human. Nothing was clicked." +
+      `<ul class="reasons">${p.validation.reasons.concat(p.plan.problems).map(r => `<li>${r}</li>`).join("")}</ul>`;
+    $("overrideRow").style.display = "flex";
+    audit("validator REVIEW: " + p.validation.reasons.join("; "));
+  }
+}
+$("overrideBtn").onclick = () => {
+  audit("human override approved, executing click plan despite REVIEW");
+  $("overrideRow").style.display = "none";
+  executePlan(lastPipeline);
+};
+
+const demos = await (await fetch("/api/demo")).json();
+$("demoSelect").innerHTML = demos.map(d => `<option value="${d.id}">${d.label}</option>`).join("");
+function showDemoImage() {
+  const d = demos.find(x => x.id === $("demoSelect").value);
+  $("noteImg").src = d.image; $("noteImg").style.display = "block";
+}
+$("demoSelect").onchange = showDemoImage; showDemoImage();
+$("demoBtn").onclick = async () => {
+  const res = await fetch("/api/demo/run", { method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id: $("demoSelect").value }) });
+  showResult(await res.json());
+};
+$("fileInput").onchange = () => {
+  const f = $("fileInput").files[0];
+  if (f) { $("noteImg").src = URL.createObjectURL(f); $("noteImg").style.display = "block"; }
+};
+$("modelBtn").onclick = async () => {
+  const f = $("fileInput").files[0];
+  if (!f) { alert("Choose a note photo first, or run a demo sample."); return; }
+  $("statusBox").className = "status ok";
+  $("statusBox").textContent = "VisionPsy2 is reading the note on-device… (first run downloads ~578 MB model)";
+  audit("model extraction started");
+  const res = await fetch("/api/extract", { method: "POST", body: await f.arrayBuffer() });
+  const result = await res.json();
+  if (!res.ok || !result.pipeline) {
+    $("statusBox").className = "status review";
+    $("statusBox").textContent = result.error || "Model returned no readable JSON.";
+    audit("model extraction failed");
+    return;
+  }
+  audit(`model extraction done in ${result.seconds.toFixed(1)}s`);
+  showResult(result);
+};
+renderCart();
+audit("Offline Shop Cashier ready");
+</script>
+</body>
+</html>

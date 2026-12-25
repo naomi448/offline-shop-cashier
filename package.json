@@ -1,0 +1,17 @@
+{
+  "name": "offline-shop-cashier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline Shop Cashier: VisionPsy2 reads a small shop order note on-device, clicks a local POS via numbered Set-of-Marks badges, verifies totals, stops for a human when unsure.",
+  "engines": { "node": ">=22.17" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "eval": "node eval/eval.mjs",
+    "eval:model": "node eval/eval.mjs --model"
+  },
+  "dependencies": {
+    "@qvac/sdk": "0.27.0"
+  }
+}

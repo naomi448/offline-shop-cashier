@@ -1,0 +1,122 @@
+{
+  "note-01-neat.png": {
+    "expected_status": "OK",
+    "items": [
+      {
+        "name": "Instant Noodles Soto",
+        "qty": 2,
+        "unit_price": 0.25
+      },
+      {
+        "name": "Instant Noodles Fried",
+        "qty": 1,
+        "unit_price": 0.3
+      },
+      {
+        "name": "Iced Tea",
+        "qty": 2,
+        "unit_price": 0.35
+      },
+      {
+        "name": "Fried Snacks",
+        "qty": 3,
+        "unit_price": 0.1
+      }
+    ],
+    "total": 1.8
+  },
+  "note-02-abbrev.png": {
+    "expected_status": "OK",
+    "items": [
+      {
+        "name": "Iced Tea",
+        "qty": 2,
+        "unit_price": 0.35
+      },
+      {
+        "name": "Chicken Rice",
+        "qty": 1,
+        "unit_price": 0.85
+      },
+      {
+        "name": "Black Coffee",
+        "qty": 1,
+        "unit_price": 0.3
+      },
+      {
+        "name": "Fried Snacks",
+        "qty": 2,
+        "unit_price": 0.1
+      }
+    ],
+    "total": 2.05
+  },
+  "note-03-tilted.png": {
+    "expected_status": "OK",
+    "items": [
+      {
+        "name": "Chicken Noodles",
+        "qty": 1,
+        "unit_price": 0.85
+      },
+      {
+        "name": "Meatball Soup",
+        "qty": 1,
+        "unit_price": 0.9
+      },
+      {
+        "name": "Orange Ice",
+        "qty": 2,
+        "unit_price": 0.4
+      },
+      {
+        "name": "Milk Coffee",
+        "qty": 1,
+        "unit_price": 0.45
+      }
+    ],
+    "total": 3.0
+  },
+  "note-04-wrong-total.png": {
+    "expected_status": "REVIEW",
+    "items": [
+      {
+        "name": "Chicken Noodles",
+        "qty": 2,
+        "unit_price": 0.85
+      },
+      {
+        "name": "Meatball Soup",
+        "qty": 1,
+        "unit_price": 0.9
+      },
+      {
+        "name": "Iced Tea",
+        "qty": 1,
+        "unit_price": 0.35
+      }
+    ],
+    "total": 2.95
+  },
+  "note-05-correction.png": {
+    "expected_status": "OK",
+    "items": [
+      {
+        "name": "Fried Rice",
+        "qty": 1,
+        "unit_price": 0.9
+      },
+      {
+        "name": "Milk Coffee",
+        "qty": 2,
+        "unit_price": 0.45
+      },
+      {
+        "name": "Fried Snacks",
+        "qty": 2,
+        "unit_price": 0.1
+      }
+    ],
+    "total": 2.0
+  }
+}
